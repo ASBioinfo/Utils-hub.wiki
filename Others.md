@@ -59,17 +59,26 @@ delta-filter -m -i 90 -l 100 out.delta > out_m_i90_l100.delta
 ```
 show-coords -THrd out_m_i90_l100.delta > out_m_i90_l100.coords
 ```
-*Running syri(Choose ref & query  assemblies in correct order for  plot generation)
+* Running syri(Choose ref & query  assemblies in correct order for  plot generation)
 ```
 syri -c out_m_i90_l100.coords -r /home/niab/abhisek/syri/ref/reference_chr.fna.masked -q /home/niab/abhisek/syri/LGP01_2/LGP01_2_ragtag_chr.fasta.masked -d out_m_i90_l100.delta --nc 60 --prefix ref_LGP01_2 --all
 ```
-**_Running plotsr for syri plot generation (For all assemblies in a single plot)_**
+* _Running plotsr for syri plot generation (For all assemblies in a single plot)_
 ```
 link all assemblies fasta file in a single directories
 put all syri.out files in the same folder
 Make a genomes.txt file with a specific format that provided in website
 then run below command
 plotsr --sr ref_LGP01_2syri.out --sr LGP01_2_LGP02syri.out --sr LGP02_LGP03syri.out --sr LGP03_LGP04syri.out --sr LGP04_LGP05syri.out --genomes genomes.txt -H 40 -W 50 -o plot.png
+```
+
+***
+**4. popins**
+* Run sample wise
+```
+/home/niab/app/PopIns2/popins2 contigmap -t 90 11_S13
+/home/niab/app/PopIns2/popins2 place-splitalign 11_S13
+/home/niab/app/PopIns2/popins2 genotype 11_S13
 ```
 
 ***
