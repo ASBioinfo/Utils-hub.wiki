@@ -22,7 +22,7 @@ Here,
 
 * 50--length greater than 50
 
->other fields can be ignored,or go for strict filter as per requirement
+_Other fields can be ignored,or go for strict filter as per requirement_
 
 ***
 
@@ -103,4 +103,38 @@ _-- aS depends accordingley_
 * check quality of pacbio hifi reads
 ```
 python /home/niab/app/LongQC/longQC.py sampleqc -x pb-rs2 -o ./Chilika-2_output/ Chilika-2_HC9784.hifi_reads.bam
+```
+***
+* MAFFT alignment and phastcons
+```
+mafft --thread -7 --maxiterate 1000 --globalpair NC_040104.1_30600001_30606000.fasta >NC_040104.1_30600001_30606000
+
+# Convert aligned FASTA to SS
+msa_view --in-format FASTA NC_040105.1_99948001_99953000_mafft_output_t1 --out-format SS >NC_040105.1_99948001_99953000_mafft_output_t1.ss
+
+# Estimate neutral model
+phyloFit --msa-format SS --out-root neutral_model aligned.ss
+
+# Calculate conservation
+phastCons --target-coverage 0.3 --expected-length 12 --rho 0.31 aligned.ss neutral_model.mod > phastcons.bed
+
+# Base-wise scores (conservation/acceleration)
+phyloP --method LRT --mode CON neutral_model.mod aligned.ss > phylop.bed
+```
+
+***
+****VEP installation & annotation****
+```
+git clone https://github.com/Ensembl/ensembl-vep.git
+cd ensembl-vep/
+perl INSTALL.pl
+
+git clone --recursive https://github.com/konradjk/loftee.git
+cd loftee/
+perl INSTALL.pl --AUTO cf --SPECIES homo_sapiens --CACHEDIR /home/livestock/.vep --MERGED
+perl INSTALL.pl --AUTO cf --SPECIES homo_sapiens --CACHEDIR /home/livestock/.vep --ASSEMBLY GRCh38
+
+/home/livestock/app/ensembl-vep/vep -i SCB-4_S7.dbsnp_annotated.vcf.gz --cache --plugin LoF,loftee_path:/home/livestock/app/loftee --dir_plugins /home/livestock/app/loftee -o check.txt
+
+/home/livestock/app/ensembl-vep/vep -i final_tribal_touse.vcf.gz --cache --plugin LoF,loftee_path:/home/livestock/app/loftee,human_ancestor_fa:homo_sapiens_ancestor_GRCh38.fa.gz --dir_plugins /home/livestock/app/loftee --vcf -o dj.vcf  (For vcf file format)
 ```
