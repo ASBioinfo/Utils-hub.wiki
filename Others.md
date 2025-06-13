@@ -82,3 +82,17 @@ plotsr --sr ref_LGP01_2syri.out --sr LGP01_2_LGP02syri.out --sr LGP02_LGP03syri.
 ```
 
 ***
+**5. Augustus**
+```
+augustus --species=human --singlestrand=true --genemodel=partial nui_final_set.fa >nui_final_set_partial
+augustus --gff3=on --singlestrand=true --genemodel=complete cd_hit_out_contig_name_changed.fa --species=human > cd_hit_out_contig_name_changed.gff (For GFF)
+```
+
+***
+**6. cdhit**
+```
+cd-hit-est -i bovidae_protein.faa -o bovidae_protein_CD_hit.fa -T 50 -aS 0.9 -g 1 -c 0.9 -M 0   (Nucleotide/DNA)
+cd-hit -i bovidae_protein.faa -o bovidae_protein_CD_hit.fa -T 50 -aS 0.9 -g 1 -c 0.9 -M 0   (protein)
+```
+_-- aS depends accordingley_
+
