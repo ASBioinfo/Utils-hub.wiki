@@ -1,4 +1,4 @@
-**Biser**
+**1. Biser**
 
 * Before proceedings run the hardmask the sequence using trffinder
 
@@ -7,8 +7,10 @@ biser -T TEMP -t 40 -o brahman.bed --keep-contigs --no-decomposition --max-error
 ```
 - Giving output at .bedpe format
 
+***
 
-**Survivour**
+
+**2. Survivour**
 ```
 SURVIVOR merge list.txt 1000 1 1 0 0 50 final.vcf
 ```
@@ -21,3 +23,53 @@ Here,
 * 50--length greater than 50
 
 >other fields can be ignored,or go for strict filter as per requirement
+
+***
+
+**3. SyRI**
+* Ragtag for assembly correction/mismatch of scaffold
+```
+ragtag.py scaffold ../GCF_003369695.1_UOA_Brahman_1_genomic.fna ../LGP01_2_assembly_sequence.fasta
+```
+* BUSCO analysis to check completeness of assemblies(same for all assemblies)
+*Here lineages database downloaded and path was given 
+```
+busco -i LGP01_2_ragtag_scaffold.fasta -l /home/sarwar/abhisek/busco/busco_downloads/lineages/mammalia_odb10/ -o out_busco --out_path /home/sarwar/abhisek/ragtag/busco_out/out_busco_1 -m geno -c 30
+or
+busco -i LGP02_ragtag.fasta -l /home/niab/app/busco/downloads/mammalia_odb10/ -o LGP02_out_busco -m genome -c 80 --offline
+```
+* BUSCO plot generation
+* Place all BUSCO output file i.e(short_summary.specific.mammalia_odb10.LGP02_Kankrej.txt) in a single directory of all assembly files and run below command
+```
+python /home/sarwar/app/busco/scripts/generate_plot.py -wd ./
+```
+* RepeatMasker used for masking
+```
+RepeatMasker -pa 38 -q -species cow LGP01_2_ragtag_chr.fasta
+```
+* nucmer for alignment (same for all assemblies)
+```
+nucmer --maxmatch -c 500 -b 500 -l 100 -t 60 /home/niab/abhisek/syri/ref/reference_chr.fna.masked /home/niab/abhisek/syri/LGP01_2/LGP01_2_ragtag_chr.fasta.masked
+```
+* mummer for delta filtering(same for all assemblies)
+```
+delta-filter -m -i 90 -l 100 out.delta > out_m_i90_l100.delta
+```
+* mummer for getting coordinates (same for all assemblies)
+```
+show-coords -THrd out_m_i90_l100.delta > out_m_i90_l100.coords
+```
+*Running syri(Choose ref & query  assemblies in correct order for  plot generation)
+```
+syri -c out_m_i90_l100.coords -r /home/niab/abhisek/syri/ref/reference_chr.fna.masked -q /home/niab/abhisek/syri/LGP01_2/LGP01_2_ragtag_chr.fasta.masked -d out_m_i90_l100.delta --nc 60 --prefix ref_LGP01_2 --all
+```
+**_Running plotsr for syri plot generation (For all assemblies in a single plot)_**
+```
+link all assemblies fasta file in a single directories
+put all syri.out files in the same folder
+Make a genomes.txt file with a specific format that provided in website
+then run below command
+plotsr --sr ref_LGP01_2syri.out --sr LGP01_2_LGP02syri.out --sr LGP02_LGP03syri.out --sr LGP03_LGP04syri.out --sr LGP04_LGP05syri.out --genomes genomes.txt -H 40 -W 50 -o plot.png
+```
+
+***
