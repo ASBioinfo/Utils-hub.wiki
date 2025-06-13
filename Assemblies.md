@@ -88,3 +88,8 @@ q1=/home/livestock/gap_closer/LGP_05/barcode_trimmed_data/LGP05_S1_L001_R1_001_t
 # fastq file for read 2 always follows fastq file for read 1
 q2=/home/livestock/gap_closer/LGP_05/barcode_trimmed_data/LGP05_S1_L001_R1_001_trim.fastq.gz
 ```
+**6. Minimap2**
+```
+minimap2 -ax asm5 -t 16 --cs your_reference.fasta your_query.fasta > assembly_alignment.sam
+```
+* For close relative species & `asm20` for divergent species
