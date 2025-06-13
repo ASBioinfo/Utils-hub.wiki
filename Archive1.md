@@ -76,8 +76,11 @@ plotsr --sr ref_LGP01_2syri.out --sr LGP01_2_LGP02syri.out --sr LGP02_LGP03syri.
 **4. popins**
 * Run sample wise
 ```
-/home/niab/app/PopIns2/popins2 contigmap -t 90 11_S13
+/home/niab/app/PopIns2/popins2 assemble -t 12 --sample L5_P5843_LGP4 /home/niab/naveen/cattle_analysis/popins_with_bam/2.Alignment_log/L5_P5843_LGP4_trim/L5_P5843_LGP4.bam
+/home/niab/app/PopIns2/popins2 contigmap -t 12 11_S13
+/home/niab/app/PopIns2/popins2 place-refalign
 /home/niab/app/PopIns2/popins2 place-splitalign 11_S13
+/home/niab/app/PopIns2/popins2 place-finish
 /home/niab/app/PopIns2/popins2 genotype 11_S13
 ```
 
@@ -96,3 +99,8 @@ cd-hit -i bovidae_protein.faa -o bovidae_protein_CD_hit.fa -T 50 -aS 0.9 -g 1 -c
 ```
 _-- aS depends accordingley_
 
+***
+* check quality of pacbio hifi reads
+```
+python /home/niab/app/LongQC/longQC.py sampleqc -x pb-rs2 -o ./Chilika-2_output/ Chilika-2_HC9784.hifi_reads.bam
+```
