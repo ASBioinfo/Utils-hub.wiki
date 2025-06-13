@@ -10,3 +10,17 @@ _blastp 80% identity 50% qry_cov 1e-6 evalue_
 _blastx 80% identity 1e-6 evalue, (No query coverage filter)_
 
 _tblastn 80% identity 1e-6 evalue_
+
+***
+* split single fasta to multiple fasta file 
+```
+seqkit split NIAB_Gir_supernova_contig.fa -p 40 --out-dir gir_supernova
+```
+
+***
+* GNU parallel the command for multi fire
+```
+ls *.fa | parallel -j 40 "blastn -query {} -db ../brahman_contigs_assembley.fna -outfmt \"7 qseqid sseqid evalue bitscore pident length salltitles qstart qend qlen sstart send slen nident mismatch gapopen gaps qcovs qcovhsp\" -evalue 1e-10 -perc_identity 95 -num_threads 1 -max_hsps 1 -max_target_seqs 10 -qcov_hsp_perc 85 -out {/.}.blastn_filtered.txt"
+```
+
+***
