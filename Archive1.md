@@ -24,6 +24,14 @@ Here,
 
 _Other fields can be ignored,or go for strict filter as per requirement_
 
+* SV type other than NA and extract file in matrix format:
+```
+awk '!/SVTYPE=NA/{print $0}' final.vcf|perl -ne 'print "$1\n" if /SUPP_VEC=([^,;]+)/' -|sed -e 's/\(.\)/\1 /g' >sample_merged_overlapp.txt
+
+Input command in R (after loading the dataset)
+venn.diagram(list(Gir = which(a[, 1] == 1), Kankrej = which(a[, 2] == 1),Tharparkar = which(a[, 3] == 1), Sahiwal = which(a[, 4] == 1), Red_sindhi = which(a[, 5] == 1)),fill = c ("gray", "orange", "blue", "red", "green"), alpha =c(0.5, 0.5, 0.5, 0.5, 0.5), cex = 1, lty =1, filename ="my_sample_overlapp.tiff");
+```
+
 ***
 
 **3. SyRI**
