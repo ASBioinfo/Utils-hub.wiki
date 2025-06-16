@@ -1,4 +1,5 @@
-*******To run PCA on genotyping large dataset on matrix of 0/1******
+**Run PCA on genotyping large dataset on matrix of 0/1**
+
 ```
 library("FactoMineR")
 library("factoextra")
