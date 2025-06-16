@@ -108,12 +108,12 @@ cd-hit -i bovidae_protein.faa -o bovidae_protein_CD_hit.fa -T 50 -aS 0.9 -g 1 -c
 _-- aS depends accordingley_
 
 ***
-* check quality of pacbio hifi reads
+**check quality of pacbio hifi reads**
 ```
 python /home/niab/app/LongQC/longQC.py sampleqc -x pb-rs2 -o ./Chilika-2_output/ Chilika-2_HC9784.hifi_reads.bam
 ```
 ***
-* MAFFT alignment and phastcons
+**MAFFT alignment and phastcons**
 ```
 mafft --thread -7 --maxiterate 1000 --globalpair NC_040104.1_30600001_30606000.fasta >NC_040104.1_30600001_30606000
 
@@ -131,7 +131,7 @@ phyloP --method LRT --mode CON neutral_model.mod aligned.ss > phylop.bed
 ```
 
 ***
-****VEP installation & annotation****
+**VEP installation & annotation**
 ```
 git clone https://github.com/Ensembl/ensembl-vep.git
 cd ensembl-vep/
