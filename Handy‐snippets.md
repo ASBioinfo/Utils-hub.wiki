@@ -24,3 +24,9 @@ ls *.fa | parallel -j 40 "blastn -query {} -db ../brahman_contigs_assembley.fna 
 ```
 
 ***
+* Run BWA mem2 alignment 
+```
+bwa-mem2 mem GCF_003369695.1_UOA_Brahman_1_genomic.fna -t 60 SRR6691719_1.fastq SRR6691719_2.fastq|samtools sort -@ 40 -o SRR6691719.bam
+```
+
+***
