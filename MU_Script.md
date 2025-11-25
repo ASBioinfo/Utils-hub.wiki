@@ -1,3 +1,9 @@
+* rclone command to create a directory in the acacia
+
+```
+rclone mkdir pawsey0676:abhi
+```
+
 * GFA to Fasta format
 
 ```
