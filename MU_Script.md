@@ -18,7 +18,18 @@ seqkit stats -j 40 arjuna_pb_m84346_251030_134345.fastq.gz
 
 ```
 ccs --report-json m64137_250728_105952.report.json --report-file m64137_250728_105952.report.txt -j 56 m64137_250728_105952.subreads.bam m64137_250728_105952.hifi.fastq.gz
-```
-_m64137_250728_105952.subreads.bam -> Input_
 
-_m64137_250728_105952.hifi.fastq.gz -> Output_
+# m64137_250728_105952.subreads.bam -> Input
+
+# m64137_250728_105952.hifi.fastq.gz -> Output
+
+```
+* hisat2 commands
+
+```
+hisat2-build -p 32 --exon PASHI002_hap1.exon --ss PASHI002_hap1.ss PASHI002_hap1.fasta PASHI002_hap1_tran
+
+# with splicing site information available along with .gff file
+
+```
+
