@@ -2,6 +2,8 @@
 
 ```
 rclone mkdir pawsey0676:abhi
+
+rclone copy 'DATA of 114 papaya WGR' pawsey0676:projects/hortInno/papaya/papaya_china_2025/DATA_of_114_papaya_WGR -P
 ```
 
 * GFA to Fasta format
