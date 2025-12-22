@@ -6,6 +6,9 @@ rclone mkdir pawsey0676:abhi
 rclone copy 'DATA of 114 papaya WGR' pawsey0676:projects/hortInno/papaya/papaya_china_2025/DATA_of_114_papaya_WGR -P
 
 rclone copy 08.Wheat_Data pawsey0676:projects/wheat/data/HangHe/08.Wheat_Data --transfers 1 --checkers 1 --retries 3 --low-level-retries 10 --multi-thread-streams 4 --min-size 0 -P
+
+rclone check 08.Wheat_Data pawsey0676:projects/wheat/data/HangHe/08.Wheat_Data --size-only -P
+
 ```
 
 * GFA to Fasta format
