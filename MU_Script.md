@@ -1,3 +1,8 @@
+* touch command to update date in folder and sub-folder 
+```
+find ./raw_data -exec touch {} +
+```
+
 * rclone command to create a directory in the acacia
 
 ```
