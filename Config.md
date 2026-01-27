@@ -11,4 +11,7 @@
 * File copy through SCP/rclone/rsync
 scp -r -i ../azure/AS-VM_key.pem stringtie AS@51.57.66.20:/home/AS/rnaseq/
 
+* File copy from Azure to local storage
+scp -i ../../azure/AS-VM_key.pem AS@51.57.66.20:/home/AS/rnaseq/single_run/*.pdf ./
+
 ```
