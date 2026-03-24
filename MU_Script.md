@@ -2,7 +2,10 @@
 ```
 find ./raw_data -exec touch {} +
 ```
-
+* touch only files and not the folders, directories
+```
+find . -maxdepth 1 -type f -exec touch {} +
+```
 * rclone command to create a directory in the acacia
 
 ```
