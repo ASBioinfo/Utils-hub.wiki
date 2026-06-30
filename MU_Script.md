@@ -1,3 +1,7 @@
+* advance touch command 
+```
+python3 ../restamp_order.py . 30 --apply
+```
 * touch command to update date in folder and sub-folder 
 ```
 find ./raw_data -exec touch {} +
